@@ -10,6 +10,11 @@ class LibraryUser
         UserId = userId;
         Name = name;
     }
+
+    public void PrintUserInfo()
+    {
+        Console.WriteLine($"User ID: {UserId}, Name: {Name}");
+    }
 }
 
 class Book
@@ -22,6 +27,33 @@ class Book
         BookId = bookId;
         Title = title;
     }
+
+    public void PrintBookInfo()
+    {
+        Console.WriteLine($"Book ID: {BookId}, Title: {Title}");
+    }
+}
+
+class BorrowRecord
+{
+    public string UserId;
+    public int BookId;
+    public DateTime BorrowDate;
+
+    public BorrowRecord(string userId, int bookId)
+    {
+        UserId = userId;
+        BookId = bookId;
+        BorrowDate = DateTime.Now;
+    }
+
+    public void GenerateReceipt()
+    {
+        Console.WriteLine($"Receipt:");
+        Console.WriteLine($"User ID: {UserId}");
+        Console.WriteLine($"Book ID: {BookId}");
+        Console.WriteLine($"Borrowed On: {BorrowDate}");
+    }
 }
 
 class Program
@@ -31,6 +63,12 @@ class Program
         LibraryUser user = new LibraryUser("U001", "Atharva");
         Book book = new Book(101, "Clean Code");
 
-        Console.WriteLine($"{user.Name} borrowed the book '{book.Title}'");
+        user.PrintUserInfo();
+        book.PrintBookInfo();
+
+        BorrowRecord record = new BorrowRecord(user.UserId, book.BookId);
+        record.GenerateReceipt();
+
+        Console.WriteLine("This is a feature branch update.");
     }
 }
